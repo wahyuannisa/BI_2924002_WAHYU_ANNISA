@@ -16,3 +16,4 @@
 # Abaikan file user layout jika menggunakan format .pbip
 *.Settings
 *.UserWorkspace
+~$*
