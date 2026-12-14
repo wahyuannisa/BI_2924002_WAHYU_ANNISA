@@ -1,0 +1,6 @@
+EVALUATE
+SUMMARIZECOLUMNS(Dim_Region[Region], "Penjualan", [K04 Sales], "Laba", [K04 Profit], "Pesanan", [K04 Orders], "Retur", [K04 Returned], "Tingkat retur", [K04 Return Rate])
+EVALUATE
+CALCULATETABLE(ROW("Baris",[K04 Lines],"Baris rugi",[K04 Loss Lines],"Proporsi rugi",[K04 Loss Rate],"Laba",[K04 Profit]),Fact_OrderLines[Discount]>0.3)
+EVALUATE
+CALCULATETABLE(ROW("Penjualan",[K04 Sales],"Tahun lalu",[K04 Prior Year],"MAE 1",[K04 MAE 1],"MAE 12",[K04 MAE 12]),Dim_Date[Year]=2026)

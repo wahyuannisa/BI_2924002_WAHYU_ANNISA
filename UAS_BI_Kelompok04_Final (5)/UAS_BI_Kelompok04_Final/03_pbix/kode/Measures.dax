@@ -1,0 +1,35 @@
+K04 Sales = SUM(Fact_OrderLines[Sales])
+
+K04 Profit = SUM(Fact_OrderLines[Profit])
+
+K04 Margin = DIVIDE([K04 Profit],[K04 Sales])
+
+K04 Orders = DISTINCTCOUNT(Fact_OrderLines[Order ID])
+
+K04 Units = SUM(Fact_OrderLines[Quantity])
+
+K04 Discount = AVERAGE(Fact_OrderLines[Discount])
+
+K04 Lines = COUNTROWS(Fact_OrderLines)
+
+K04 Loss Rate = DIVIDE(COALESCE(CALCULATE([K04 Lines],KEEPFILTERS(Fact_OrderLines[Profit]<0)),0),[K04 Lines])
+
+K04 AOV = DIVIDE([K04 Sales],[K04 Orders])
+
+K04 Returned = IF([K04 Lines]>0,COALESCE(CALCULATE([K04 Orders],KEEPFILTERS(Fact_OrderLines[Returned]="Yes")),0))
+
+K04 Return Rate = DIVIDE([K04 Returned],[K04 Orders])
+
+K04 Customers = DISTINCTCOUNT(Fact_OrderLines[Customer ID])
+
+K04 Prior Year = CALCULATE([K04 Sales],DATEADD(Dim_Date[Date],-1,YEAR))
+
+K04 YoY = DIVIDE([K04 Sales]-[K04 Prior Year],[K04 Prior Year])
+
+K04 Loss Lines = COALESCE(CALCULATE([K04 Lines],KEEPFILTERS(Fact_OrderLines[Profit]<0)),0)
+
+K04 Lag 1 = CALCULATE([K04 Sales],DATEADD(Dim_Date[Date],-1,MONTH))
+
+K04 MAE 1 = AVERAGEX(VALUES(Dim_Date[Month Year]),VAR actualSales = [K04 Sales] VAR predictedSales = [K04 Lag 1] RETURN IF(NOT ISBLANK(actualSales) && NOT ISBLANK(predictedSales), ABS(actualSales - predictedSales)))
+
+K04 MAE 12 = AVERAGEX(VALUES(Dim_Date[Month Year]),VAR actualSales = [K04 Sales] VAR predictedSales = [K04 Prior Year] RETURN IF(NOT ISBLANK(actualSales) && NOT ISBLANK(predictedSales), ABS(actualSales - predictedSales)))
